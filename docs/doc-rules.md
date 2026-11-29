@@ -95,7 +95,7 @@ Only the maintainer can decide to change a rule. If a doc and the code do not ag
 ## Languages
 
 <!-- TEMPLATE: Choose the language of each row that is not fixed.
-If you choose a language other than English for PR bodies and issues, translate their template headings and instructions.
+If you choose a language other than English for PR bodies and issues, translate their template headings and instructions, except the names in the list below.
 The templates are in `.github/pull_request_template.md` and `.github/ISSUE_TEMPLATE/`.
 -->
 
@@ -116,6 +116,7 @@ Keep these names and keywords in English so tools and English files can find the
 
 - The commit types and the trailer names, for example `Why:` and `Supersedes:`. The `trace-decision` skill searches for them.
 - GitHub closing keywords, for example `Closes` in `Closes #<issue-number>`.
+- The `## Checks` heading in `.github/pull_request_template.md`. The `trace-decision` script leaves out this section of a PR body.
 - File and folder names.
 - The doc headings that the English files name:
   - Rules in `docs/design/overview.md`.
