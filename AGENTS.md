@@ -37,6 +37,7 @@ Read `.agents/skills/<name>/SKILL.md` when the task matches:
 |---|---|
 | `commit` | Every commit in this repo |
 | `pull-request` | You write a PR title or description, or an issue |
+| `update-pr` | You change an open PR branch: you answer a review, you rebase the branch on `main`, or you prepare the PR for the merge |
 | `review-architecture` | The user asks for an architecture review, for refactor candidates, or to make the code easier to test |
 | `trace-decision` | The user asks for the reason for a decision or if it was different before, or you want to overturn a decision. Do not search history for other reasons |
 | `review-pr` | The user asks you to review a PR, a branch or a commit |

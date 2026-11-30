@@ -22,7 +22,7 @@ The rules and the message format are in Commits in `CONTRIBUTING.md`. This skill
 ## Write the message
 
 - Use the format in Message format in `CONTRIBUTING.md`.
-- Check the complete draft commit message against Message format and "Text for outside readers" in `CONTRIBUTING.md`.
+- Check the complete draft commit message against Message format and "Text for outside readers" in `CONTRIBUTING.md`. For an `amend!` commit, check the message after the first two lines. A `fixup!` commit has only its subject, `fixup! <subject of the target commit>`.
 - Give a multi-line message with a quoted heredoc: `git commit -F - <<'EOF' ... EOF`.
 
 ## Safety
@@ -30,7 +30,7 @@ The rules and the message format are in Commits in `CONTRIBUTING.md`. This skill
 - Do not use `--no-verify`.
 - Do not force-push `main`. Do not rewrite the commits that are in `main`.
 - You can amend or rebase unpushed commits that you made in this task.
-- To rewrite other commits of a PR branch that is not merged, for example pushed commits or commits that you did not make, ask the user first. Then push with `git push --force-with-lease`.
+- To rewrite other commits of a PR branch that is not merged, for example pushed commits or commits that you did not make, ask the user first. Then follow the `update-pr` skill.
 - If a hook fails, fix the cause and make the commit again.
 
 ## After you commit

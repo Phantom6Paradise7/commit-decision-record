@@ -12,8 +12,13 @@ This file gives the rules for commits, pull requests (PRs) and issues. People an
 - Work on a feature branch. `main` accepts changes only through a PR (see [Branch protection](docs/development.md#branch-protection)).
 - One PR holds one group of decisions that a reviewer can judge alone. If a PR holds two groups, split it into two PRs.
 - The maintainer merges a PR with a merge commit.
-- Before the merge, you can amend, reorder and split the commits of a PR branch, for example to fix the commit structure after a review. Then update the PR with `git push --force-with-lease`. Do not force-push `main`, and do not rewrite the commits that are in `main`.
-- If your PR branch has a conflict with `main`, rebase the branch on the latest `main`. Then update the PR with `git push --force-with-lease`. Do not merge `main` into the branch. The CI job `no-merge-commits` fails on a PR branch that has a merge commit.
+- During the review, do not rewrite the commits of a PR branch. Fix a commit with a fixup commit (`git commit --fixup`), or with an `amend!` commit to also change its message, and push without force. Then the commits that the review comments cite stay in the branch. A fix of the commit structure, for example a new order or a split, waits for the rewrite before the merge. The reply gives the planned structure.
+- Before the merge, rewrite the PR branch. Squash each fixup and `amend!` commit into its target commit, and make the planned structure changes. The [`update-pr`](.agents/skills/update-pr/SKILL.md) skill gives the steps.
+- A commit message, a doc or the PR description does not cite the hash of a commit of the same PR, because the rewrite changes the hash. Give the subject of the commit. A reply can cite the hash. The reply records the branch at its time, and nobody changes it after a rewrite.
+- No two commits of a PR, other than fixup, `amend!` and `squash!` commits, have the same subject. The rewrite finds each commit by its subject.
+- A rewrite of a PR branch must not remove a commit that somebody else pushed to the branch.
+- Do not force-push `main`, and do not rewrite the commits that are in `main`.
+- If your PR branch has a conflict with `main`, rebase the branch on the latest `main`, also during the review. Then force-push the PR branch. Do not merge `main` into the branch. The CI job `no-merge-commits` fails on a PR branch that has a merge commit.
 
 ## Commits
 
@@ -39,6 +44,7 @@ BREAKING CHANGE: <what breaks and how to migrate>   (use with `!` after the type
 ```
 
 - Types: `feat`, `fix`, `docs`, `refactor`, `test`, `ci`, `chore`.
+- A `fixup!`, `amend!` or `squash!` commit is temporary (see [Branches and PRs](#branches-and-prs)). Its subject is the prefix and the subject of its target commit, and the format above does not apply to it. The message that stays after the squash follows the format. For an `amend!` commit, this is its message after the first two lines.
 - Write the message in English. Keep doc and section names as they are (`architecture#modules`).
 - `Evidence` gives facts that the diff and CI do not show. Examples are a measurement, an experiment or the behavior of an external program. Do not write build or test results, or the results of a grep or a link check. CI checks them.
 - `Cost` gives a downside that the chosen option keeps. A later reader then knows that the downside was accepted and not missed. To remove an accepted downside, first overturn the decision.
@@ -92,5 +98,9 @@ AI assistants search history with the skill `trace-decision`. They use it only w
 | Rebase merge | It keeps the commits, but their hashes change, and the PR boundary disappears. A merge commit keeps the boundary and the hashes |
 | Merge `main` into a PR branch to fix a conflict | The PR commits go into `main` as they are, so this merge commit stays in the history. It adds a branch that has no relation to a decision. A rebase changes hashes too, but those commits are not in `main` before the PR merges |
 | Never rewrite pushed commits | A review can find a commit that breaks the rules in [Commits](#commits), for example a move and a rewrite in one commit. A new commit cannot split it. Only the commits in `main` must keep their hashes, and the commits of a PR branch are not in `main` before the merge |
+| Rewrite the PR branch in each review round | Each rewrite changes the hashes of all later commits. Then the review comments cite commits that are not in the branch, and the reviewer cannot see what changed since the last round. Each rewrite can also lose a commit with no error |
+| Replace the hashes in the PR description and the replies after the rewrite | A replaced hash can change the meaning of a sentence, for example "a fixup of" a commit that is now the same commit. Git keeps no record of the new commit of each old commit, and each way to find it had cases that it got wrong, for example a split or a commit that a conflict resolution emptied |
+| Cite the commits of a PR by subject in the replies | An `amend!` commit can change the subject, and a split replaces it. Then the cited subject is not in the final history |
+| Rewrite the PR branch during the review only for a finding about the commit structure | A finding about the commit structure can come in any round. Then each such round has the problems of a rewrite in each round |
 | `Design: <doc>#<section>` line in the commit body | Nobody can change the line after the commit, but a heading can change, so the link breaks. A comment next to the code links the design section, and anybody can fix the comment when the heading changes. Without a comment link, the [`trace-decision`](.agents/skills/trace-decision/SKILL.md) skill goes from the lines to their commits |
 | Do not repeat in the commit body a reason that a doc gives | A commit body is dated history and does not change. The doc gives the current reason, so the two do not compete. [Message format](#message-format) gives the commit body the `Rejected` and `Cost` fields, and the [`trace-decision`](.agents/skills/trace-decision/SKILL.md) skill reads them there |
