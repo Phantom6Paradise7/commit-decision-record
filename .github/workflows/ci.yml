@@ -131,3 +131,25 @@ jobs:
             echo "$merges"
             exit 1
           fi
+
+  # Fails while the PR branch has a fixup!, amend! or squash! commit. The rewrite before the merge squashes them.
+  no-fixup-commits:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      # The default checkout of a PR is a test merge commit. The check needs the PR head and full history.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      # See "Branches and PRs" in CONTRIBUTING.md.
+      - env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          fixups=$(git log --format='%h %s' "$BASE..$HEAD" | grep -E '^[0-9a-f]+ (fixup|amend|squash)! ' || true)
+          if [ -n "$fixups" ]; then
+            echo "::error::The PR branch has fixup, amend! or squash! commits. Squash them before the merge (CONTRIBUTING.md, Branches and PRs)."
+            echo "$fixups"
+            exit 1
+          fi

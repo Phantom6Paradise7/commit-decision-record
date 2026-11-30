@@ -31,7 +31,8 @@
           { "context": "changes", "integration_id": 15368 },
           { "context": "markdown-links", "integration_id": 15368 },
           { "context": "trace-decision-tool", "integration_id": 15368 },
-          { "context": "no-merge-commits", "integration_id": 15368 }
+          { "context": "no-merge-commits", "integration_id": 15368 },
+          { "context": "no-fixup-commits", "integration_id": 15368 }
         ]
       }
     }

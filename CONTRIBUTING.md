@@ -13,7 +13,7 @@ This file gives the rules for commits, pull requests (PRs) and issues. People an
 - One PR holds one group of decisions that a reviewer can judge alone. If a PR holds two groups, split it into two PRs.
 - The maintainer merges a PR with a merge commit.
 - During the review, do not rewrite the commits of a PR branch. Fix a commit with a fixup commit (`git commit --fixup`), or with an `amend!` commit to also change its message, and push without force. Then the commits that the review comments cite stay in the branch. A fix of the commit structure, for example a new order or a split, waits for the rewrite before the merge. The reply gives the planned structure.
-- Before the merge, rewrite the PR branch. Squash each fixup and `amend!` commit into its target commit, and make the planned structure changes. The [`update-pr`](.agents/skills/update-pr/SKILL.md) skill gives the steps.
+- Before the merge, rewrite the PR branch. Squash each fixup and `amend!` commit into its target commit, and make the planned structure changes. The CI job `no-fixup-commits` fails while the branch has a `fixup!`, `amend!` or `squash!` commit. The [`update-pr`](.agents/skills/update-pr/SKILL.md) skill gives the steps.
 - A commit message, a doc or the PR description does not cite the hash of a commit of the same PR, because the rewrite changes the hash. Give the subject of the commit. A reply can cite the hash. The reply records the branch at its time, and nobody changes it after a rewrite.
 - No two commits of a PR, other than fixup, `amend!` and `squash!` commits, have the same subject. The rewrite finds each commit by its subject.
 - A rewrite of a PR branch must not remove a commit that somebody else pushed to the branch.
