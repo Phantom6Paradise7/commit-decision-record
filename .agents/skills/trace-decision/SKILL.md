@@ -16,10 +16,11 @@ Docs show only the current state (see Current state only in `docs/doc-rules.md`)
    ```bash
    git log --format='%h %ad %s' --date=short -L '/^## <heading>/,/^## /:<file>'
    ```
-   When the section has no `##` heading after it, Git exits with `fatal: -L parameter '^## ' starting at line <n>: No match`. Only for that error, run the command again with an empty end so Git ends the range at the end of the file (do not use an empty end on the first run, or a non-last section will include following sections without error, and do not apply this if Git errors on `<heading>` not being in the file; apply this to each run of step 2 separately because different revisions may or may not hit the error):
+   If a run stops with an error, run it again with an empty end. Git then ends the range at the end of the file:
    ```bash
    git log --format='%h %ad %s' --date=short -L '/^## <heading>/,:<file>'
    ```
+   Do not use the empty end in a run that has no error. For a section that is not the last section, the range then includes the next sections, and Git gives no error.
    If the heading changed or the section moved, search for a phrase in all files. Replace `<phrase>` with a quoted sentence from the section. `:(top)` makes the path start at the repo root:
    ```bash
    git log --format='%h %ad %s' --date=short -S <phrase> -- ':(top)docs'
