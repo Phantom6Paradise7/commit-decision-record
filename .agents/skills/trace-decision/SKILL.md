@@ -16,9 +16,9 @@ Docs show only the current state (see Current state only in `docs/doc-rules.md`)
    ```bash
    git log --format='%h %ad %s' --date=short -L '/^## <heading>/,/^## /:<file>'
    ```
-   For the last `##` section of a file, `/^## /` has no following heading to match and Git exits with an error. Replace `/^## /` with a line count larger than the section, for example `+200`:
+   When the section has no `##` heading after it, Git exits with `fatal: -L parameter '^## ' starting at line <n>: No match`. Only for that error, run the command again with an empty end so Git ends the range at the end of the file (do not use an empty end on the first run, or a non-last section will include following sections without error, and do not apply this if Git errors on `<heading>` not being in the file; apply this to each run of step 2 separately because different revisions may or may not hit the error):
    ```bash
-   git log --format='%h %ad %s' --date=short -L '/^## Rejected approaches/,+200:docs/doc-rules.md'
+   git log --format='%h %ad %s' --date=short -L '/^## <heading>/,:<file>'
    ```
    If the heading changed or the section moved, search for a phrase in all files. Replace `<phrase>` with a quoted sentence from the section. `:(top)` makes the path start at the repo root:
    ```bash
